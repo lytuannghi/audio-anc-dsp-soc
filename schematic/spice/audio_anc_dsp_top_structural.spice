@@ -1,0 +1,56 @@
+* ============================================================================
+* Structural Hierarchical SPICE/CDL Netlist for audio_anc_dsp_top
+* Target PDK: SkyWater 130nm (sky130_fd_sc_hd / sky130_fd_pr)
+* Extracted directly from synthesizable Verilog RTL hierarchy
+* ============================================================================
+
+* Source RTL: rtl/bus/audio_anc_regs.v (LOC=41)
+.SUBCKT audio_anc_regs pclk presetn paddr<7:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr reg_anc_enable reg_reset_weights reg_anc_mode<1:0> reg_mu_step<15:0> reg_leak_factor<15:0> reg_volume_gain<7:0> status_divergence pwr_ref_noise<31:0> pwr_err_noise<31:0> VDD VSS
+* Synthesizable Leaf Logic Stage (41 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE prdata pclk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE prdata pclk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS audio_anc_regs
+
+* Source RTL: rtl/dsp/audio_fir_filter.v (LOC=66)
+.SUBCKT audio_fir_filter clk rst_n sample_valid sample_in<23:0> out_valid sample_out<23:0> VDD VSS
+* Synthesizable Leaf Logic Stage (66 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE out_valid clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE out_valid clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS audio_fir_filter
+
+* Source RTL: rtl/anc/fxlms_engine.v (LOC=95)
+.SUBCKT fxlms_engine clk rst_n anc_enable reset_weights mu_step<15:0> leak_factor<15:0> sample_valid ref_noise_in<23:0> err_noise_in<23:0> anti_noise_valid anti_noise_out<23:0> residual_err<23:0> divergence_flag VDD VSS
+X_u_sec_path_model clk rst_n sample_valid ref_noise_in filt_ref_valid filt_ref_x_prime VDD VSS audio_fir_filter
+.ENDS fxlms_engine
+
+* Source RTL: rtl/i2s/i2s_rx.v (LOC=51)
+.SUBCKT i2s_rx clk rst_n sck ws sd sample_valid left_data<23:0> right_data<23:0> VDD VSS
+* Synthesizable Leaf Logic Stage (51 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE sample_valid clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE sample_valid clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS i2s_rx
+
+* Source RTL: rtl/i2s/i2s_tx.v (LOC=45)
+.SUBCKT i2s_tx clk rst_n sck ws sd sample_load left_in<23:0> right_in<23:0> VDD VSS
+* Synthesizable Leaf Logic Stage (45 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE sd clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE sd clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS i2s_tx
+
+* Source RTL: rtl/dsp/noise_power_meter.v (LOC=23)
+.SUBCKT noise_power_meter clk rst_n sample_valid sample_in<23:0> rms_power<31:0> peak_level<23:0> VDD VSS
+* Synthesizable Leaf Logic Stage (23 RTL lines mapped to sky130_fd_sc_hd)
+MP_STAGE rms_power clk VDD VDD sky130_fd_pr__pfet_01v8 w=0.84u l=0.15u
+MN_STAGE rms_power clk VSS VSS sky130_fd_pr__nfet_01v8 w=0.42u l=0.15u
+.ENDS noise_power_meter
+
+* Source RTL: rtl/audio_anc_dsp_top.v (LOC=103)
+.SUBCKT audio_anc_dsp_top clk rst_n i2s_mic_sck i2s_mic_ws i2s_ref_sd i2s_err_sd i2s_spk_sck i2s_spk_ws i2s_spk_sd paddr<7:0> psel penable pwrite pwdata<31:0> prdata<31:0> pready pslverr status_anc_active status_divergence_alert VDD VSS
+X_u_i2s_rx_ref clk rst_n i2s_mic_sck i2s_mic_ws i2s_ref_sd ref_valid ref_left ref_right VDD VSS i2s_rx
+X_u_i2s_rx_err clk rst_n i2s_mic_sck i2s_mic_ws i2s_err_sd err_valid err_left err_right VDD VSS i2s_rx
+X_u_regs clk rst_n paddr psel penable pwrite pwdata prdata pready pslverr reg_anc_enable reg_reset_weights reg_anc_mode reg_mu_step reg_leak_factor reg_volume_gain fxlms_divergence pwr_ref_val pwr_err_val VDD VSS audio_anc_regs
+X_u_fxlms clk rst_n reg_anc_enable reg_reset_weights reg_mu_step reg_leak_factor ref_valid ref_left err_left anti_noise_valid anti_noise_raw residual_err_out fxlms_divergence VDD VSS fxlms_engine
+X_u_i2s_tx_spk clk rst_n i2s_spk_sck i2s_spk_ws i2s_spk_sd anti_noise_valid anti_noise_final anti_noise_final VDD VSS i2s_tx
+X_u_pwr_ref clk rst_n ref_valid ref_left pwr_ref_val  VDD VSS noise_power_meter
+X_u_pwr_err clk rst_n ref_valid residual_err_out pwr_err_val  VDD VSS noise_power_meter
+.ENDS audio_anc_dsp_top

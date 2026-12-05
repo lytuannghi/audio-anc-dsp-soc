@@ -1,0 +1,195 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+# Technology: SkyWater 130nm (1 DBU = 1 nm)
+
+MACRO audio_anc_dsp_top
+  CLASS BLOCK ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 530.000 BY 530.000 ;
+  SYMMETRY X Y R90 ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 92.300 19.000 95.300 24.000 ;
+    END
+  END clk
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 177.900 19.000 180.900 24.000 ;
+    END
+  END rst_n
+  PIN i2s_mic_sck
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 263.500 19.000 266.500 24.000 ;
+    END
+  END i2s_mic_sck
+  PIN i2s_mic_ws
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 349.100 19.000 352.100 24.000 ;
+    END
+  END i2s_mic_ws
+  PIN i2s_ref_sd
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 434.700 19.000 437.700 24.000 ;
+    END
+  END i2s_ref_sd
+  PIN i2s_err_sd
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 92.300 506.000 95.300 511.000 ;
+    END
+  END i2s_err_sd
+  PIN i2s_spk_sck
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 177.900 506.000 180.900 511.000 ;
+    END
+  END i2s_spk_sck
+  PIN i2s_spk_ws
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 263.500 506.000 266.500 511.000 ;
+    END
+  END i2s_spk_ws
+  PIN i2s_spk_sd
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 349.100 506.000 352.100 511.000 ;
+    END
+  END i2s_spk_sd
+  PIN paddr
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 434.700 506.000 437.700 511.000 ;
+    END
+  END paddr
+  PIN psel
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 92.300 24.000 95.300 ;
+    END
+  END psel
+  PIN penable
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 177.900 24.000 180.900 ;
+    END
+  END penable
+  PIN pwrite
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 263.500 24.000 266.500 ;
+    END
+  END pwrite
+  PIN pwdata
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 349.100 24.000 352.100 ;
+    END
+  END pwdata
+  PIN prdata
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 434.700 24.000 437.700 ;
+    END
+  END prdata
+  PIN pready
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 92.300 511.000 95.300 ;
+    END
+  END pready
+  PIN pslverr
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 177.900 511.000 180.900 ;
+    END
+  END pslverr
+  PIN status_anc_active
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 263.500 511.000 266.500 ;
+    END
+  END status_anc_active
+  PIN status_divergence_alert
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 349.100 511.000 352.100 ;
+    END
+  END status_divergence_alert
+  PIN NC_PAD_19
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 506.000 434.700 511.000 437.700 ;
+    END
+  END NC_PAD_19
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 26.000 504.000 31.000 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 34.000 504.000 39.000 ;
+    END
+  END VSS
+  OBS
+    LAYER met4 ;
+      RECT 26.000 26.000 504.000 504.000 ;
+    LAYER met5 ;
+      RECT 26.000 26.000 504.000 504.000 ;
+  END
+END audio_anc_dsp_top
+
+END LIBRARY
